@@ -11,17 +11,17 @@ def dostepne_regiony(sciezka):
     return sorted({w["region"] for w in zamowienia})
 
 
-def policz_wskazniki(sciezka, region=None):
+def policz_wskazniki(sciezka, region=None, rok=None):
     zamowienia = wczytaj_zamowienia(sciezka)
-    if region is not None:
-        zamowienia = [w for w in zamowienia if w["region"] == region]
-
-    przychod = round(sum(float(w["przychod"]) for w in zamowienia), 2)
-    koszt = round(sum(float(w["koszt"]) for w in zamowienia), 2)
-    marza = round((przychod - koszt) / przychod, 4) if przychod > 0 else 0.0
-
+    if region:
+        zamowienia = [z for z in zamowienia if z["region"] == region]
+    if rok is not None:
+        zamowienia = [z for z in zamowienia if str(z["data"]).startswith(str(rok))]
+    przychod = sum(float(z["przychod"]) for z in zamowienia)
+    koszt = sum(float(z["koszt"]) for z in zamowienia)
+    marza = (przychod - koszt) / przychod if przychod else 0.0
     return {
-        "region": region if region is not None else "wszystkie",
+        "region": region or "wszystkie",
         "liczba_zamowien": len(zamowienia),
         "przychod": przychod,
         "koszt": koszt,

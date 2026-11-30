@@ -18,3 +18,5 @@ KONFIGURACJE = {
     "rozwojowa": RozwojowaConfig,
     "produkcyjna": Config,
 }
+
+WTF_I18N_ENABLED = False
