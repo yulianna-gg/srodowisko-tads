@@ -1,9 +1,12 @@
 import logging
 import time
+from datetime import date
 from flask import Flask, g
 from .config import KONFIGURACJE
 from .converters import RegionConverter
 from .errors import zarejestruj_obsluge_bledow
+from .filters import zarejestruj_filtry
+from .services import dostepne_regiony
 
 
 def create_app(nazwa_konfiguracji="rozwojowa"):
@@ -24,6 +27,14 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
         return odpowiedz
 
     zarejestruj_obsluge_bledow(app)
+    zarejestruj_filtry(app)
+
+    @app.context_processor
+    def dane_wspolne():
+        return {
+            "regiony": dostepne_regiony(app.config["SCIEZKA_DANYCH"]),
+            "rok_biezacy": date.today().year,
+        }
 
     from .routes_api import api_bp
     from .routes_panel import panel_bp

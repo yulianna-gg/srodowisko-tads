@@ -1,3 +1,4 @@
+from datetime import date
 from flask import Blueprint, abort, current_app, redirect, render_template, request, url_for
 from .services import (
     dostepne_regiony,
@@ -28,6 +29,7 @@ def kpi():
         "panel.html",
         wskazniki=w,
         zestawienie=zestawienie_regionow(sciezka),
+        dzisiaj=date.today(),
     )
 
 
@@ -41,6 +43,7 @@ def region(kod):
         "panel.html",
         wskazniki=w,
         zestawienie=zestawienie_regionow(sciezka),
+        dzisiaj=date.today(),
     )
 
 
