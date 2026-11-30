@@ -211,7 +211,7 @@ def _():
 
 @sprawdzenie(2, "validators.py: funkcja parametr_int")
 def _():
-    plik_istnieje("app/walidacja".py")
+    plik_istnieje("app/walidacja.py")
     modul = importlib.import_module("app.walidacja")
     return callable(getattr(modul, "parametr_int", None)), "parametr_int"
 
