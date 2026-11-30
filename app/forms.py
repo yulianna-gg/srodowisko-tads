@@ -1,3 +1,4 @@
+from flask_wtf.file import FileAllowed, FileField, FileRequired
 from flask_wtf import FlaskForm
 from wtforms import (
     BooleanField,
@@ -65,3 +66,13 @@ class RaportForm(FormularzBazowy):
     def validate_rok(self, pole):
         if (pole.data, self.region.data) in self.istniejace:
             raise ValidationError("Raport za ten rok i region już istnieje")
+
+class ZbiorForm(FormularzBazowy):
+    plik = FileField(
+        "Zbiór zamówień (CSV)",
+        validators=[
+            FileRequired(message="Wskaż plik do wczytania"),
+            FileAllowed(["csv"], message="Dopuszczalny jest wyłącznie format CSV"),
+        ],
+    )
+    wczytaj = SubmitField("Wczytaj zbiór")

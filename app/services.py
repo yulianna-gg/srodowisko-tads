@@ -1,4 +1,5 @@
 import csv
+import io
 
 
 def wczytaj_zamowienia(sciezka):
@@ -44,3 +45,13 @@ def wykaz_raportow():
 
 def zestawienie_regionow(sciezka):
     return [policz_wskazniki(sciezka, r) for r in dostepne_regiony(sciezka)]
+
+def wczytaj_zbior(strumien):
+    tekst = strumien.read().decode("utf-8")
+    czytnik = csv.DictReader(io.StringIO(tekst))
+    wymagane = {"data", "region", "przychod", "koszt"}
+    obecne = set(czytnik.fieldnames or [])
+    brakujace = sorted(wymagane - obecne)
+    if brakujace:
+        raise ValueError(f"brak kolumn: {', '.join(brakujace)}")
+    return sum(1 for _ in czytnik)
