@@ -7,7 +7,7 @@ from .commands import zarejestruj_polecenia
 from .config import KONFIGURACJE
 from .converters import RegionConverter
 from .errors import zarejestruj_obsluge_bledow
-from .extensions import db, migrate
+from .extensions import db, login_manager, migrate
 from .filters import zarejestruj_filtry
 from .services import dostepne_regiony
 
@@ -33,6 +33,7 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
 
     csrf.init_app(app)
     db.init_app(app)
+    login_manager.init_app(app)
     migrate.init_app(app, db, render_as_batch=True)
 
     from . import models  # noqa: F401
@@ -44,13 +45,15 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
     @app.context_processor
     def dane_wspolne():
         return {
-         "regiony": dostepne_regiony(),
-         "rok_biezacy": date.today().year,
+            "regiony": dostepne_regiony(),
+            "rok_biezacy": date.today().year,
         }
 
+    from .auth import auth_bp
     from .routes_api import api_bp
     from .routes_panel import panel_bp
 
+    app.register_blueprint(auth_bp)
     app.register_blueprint(panel_bp)
     app.register_blueprint(api_bp, url_prefix="/api")
     app.register_blueprint(api_bp, url_prefix="/api/v2", name="api_v2")
