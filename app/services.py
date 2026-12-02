@@ -90,8 +90,14 @@ def zestawienie_regionow():
 
 
 
-def zapisz_raport(rok, region, uwagi="", szczegoly=False):
-    raport = Raport(rok=rok, region=region, uwagi=uwagi, szczegoly=szczegoly)
+def zapisz_raport(rok, region, uwagi="", szczegoly=False, autor_id=None):
+    raport = Raport(
+        rok=rok,
+        region=region,
+        uwagi=uwagi,
+        szczegoly=szczegoly,
+        autor_id=autor_id,
+    )
     db.session.add(raport)
     try:
         db.session.commit()
@@ -143,3 +149,9 @@ def wczytaj_zbior(strumien):
         db.session.rollback()
         raise ValueError(f"wiersz {numer}: niepoprawna data lub liczba") from blad
     return numer - 1
+
+def raport_dostepny(id_raportu, uzytkownik):
+    zapytanie = db.select(Raport).where(Raport.id == id_raportu)
+    if not uzytkownik.ma_role("kierownik"):
+        zapytanie = zapytanie.where(Raport.autor_id == uzytkownik.id)
+    return db.session.scalar(zapytanie)

@@ -5,6 +5,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    jsonify,
     url_for,
 )
 from flask_login import login_required, login_user, logout_user
@@ -62,3 +63,10 @@ def wylogowanie():
     logout_user()
     flash("Wylogowano", "sukces")
     return redirect(url_for("panel.index"), 303)
+
+@login_manager.unauthorized_handler
+def brak_uwierzytelnienia():
+    if request.path.startswith("/api"):
+        return jsonify(blad="Wymagane uwierzytelnienie", kod=401), 401
+    flash(login_manager.login_message, login_manager.login_message_category)
+    return redirect(url_for("auth.logowanie", next=request.full_path.rstrip("?")))
