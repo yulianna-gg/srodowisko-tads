@@ -59,4 +59,6 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
     app.register_blueprint(api_bp, url_prefix="/api")
     app.register_blueprint(api_bp, url_prefix="/api/v2", name="api_v2")
     app.register_blueprint(api_v3_bp, url_prefix="/api/v3")
+    app.json.ensure_ascii = False
+    csrf.exempt(api_v3_bp)
     return app
