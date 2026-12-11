@@ -49,6 +49,7 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
             "rok_biezacy": date.today().year,
         }
 
+    from .api_v3 import api_v3_bp
     from .auth import auth_bp
     from .routes_api import api_bp
     from .routes_panel import panel_bp
@@ -57,4 +58,5 @@ def create_app(nazwa_konfiguracji="rozwojowa"):
     app.register_blueprint(panel_bp)
     app.register_blueprint(api_bp, url_prefix="/api")
     app.register_blueprint(api_bp, url_prefix="/api/v2", name="api_v2")
+    app.register_blueprint(api_v3_bp, url_prefix="/api/v3")
     return app
